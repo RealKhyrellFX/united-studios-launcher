@@ -177,16 +177,152 @@ document.querySelectorAll('.alt').forEach(b=>b.addEventListener('click',async()=
 }));
 window.db=db;
 if(!db){notReady();return}
+
 db.auth.onAuthStateChange((event,session)=>{
   window.launcher?.setSession(session?.access_token || null);
+
   $('login').classList.toggle('gone',!!session);
+
   const a=document.querySelector('.avatar');
+
   if(!session||!a)return;
+
   const name=session.user.user_metadata.full_name||session.user.email||'U';
+
   a.textContent=name[0].toUpperCase();
   a.title='Signed in as '+name+'. Click to sign out.';
   a.style.cursor='pointer';
-  a.onclick=async()=>{if(confirm('Sign out?')){await db.auth.signOut();location.reload()}};
+
+  a.onclick=async()=>{
+    if(confirm('Sign out?')){
+      await db.auth.signOut();
+      location.reload();
+    }
+  };
+
+  // Check account restrictions.
+  if(event==='SIGNED_IN'||event==='INITIAL_SESSION'){
+    setTimeout(async()=>{
+      const {data,error}=await db.functions.invoke('swift-worker');
+
+      if(error){
+        console.error('Ban check failed:',error);
+        alert('Unable to verify your account access. Please try again.');
+        return;
+      }
+
+      if(data?.ban){
+        const ban=data.ban;
+
+        await db.auth.signOut();
+
+        function escapeHtml(value){
+          return String(value).replace(/[&<>"']/g,c=>({
+            '&':'&amp;',
+            '<':'&lt;',
+            '>':'&gt;',
+            '"':'&quot;',
+            "'":'&#39;'
+          }[c]));
+        }
+
+        document.body.innerHTML=`
+          <div style="
+            position:fixed;
+            inset:0;
+            background:#09090c;
+            color:#fff;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            font-family:Inter,Arial,sans-serif;
+            z-index:999999;
+            padding:24px;
+            overflow:auto;
+          ">
+            <div style="width:100%;max-width:560px">
+
+              <div style="
+                color:#ff4141;
+                font-size:12px;
+                font-weight:900;
+                letter-spacing:4px;
+                margin-bottom:28px;
+              ">UNITED STUDIOS // SECURITY DIVISION</div>
+
+              <div style="
+                border:1px solid #512020;
+                background:#190d10;
+                padding:24px;
+                margin-bottom:25px;
+              ">
+                <div style="
+                  font-size:12px;
+                  color:#ff5555;
+                  letter-spacing:3px;
+                  font-weight:800;
+                  margin-bottom:12px;
+                ">ACCESS TERMINATED</div>
+
+                <div style="
+                  font-size:38px;
+                  font-weight:950;
+                  letter-spacing:-1.5px;
+                  line-height:1.05;
+                ">ACCOUNT<br>RESTRICTED.</div>
+
+                <div style="
+                  color:#c9a5a5;
+                  font-size:13px;
+                  margin-top:15px;
+                  line-height:1.6;
+                ">Your access to United Studios services has been revoked by the moderation department.</div>
+              </div>
+
+              <div style="font-size:11px;color:#888;letter-spacing:2px;margin-bottom:10px">
+                ENFORCEMENT DETAILS
+              </div>
+
+              <div style="border-top:1px solid #29292e;border-bottom:1px solid #29292e;padding:17px 0">
+                <div style="color:#777;font-size:11px;margin-bottom:6px">REASON</div>
+                <div style="font-size:15px">${escapeHtml(ban.reason||'No reason provided')}</div>
+              </div>
+
+              <div style="border-bottom:1px solid #29292e;padding:17px 0">
+                <div style="color:#777;font-size:11px;margin-bottom:6px">BAN REFERENCE</div>
+                <div style="font-family:monospace;color:#ff6666">${escapeHtml(ban.ref||'N/A')}</div>
+              </div>
+
+              <div style="border-bottom:1px solid #29292e;padding:17px 0">
+                <div style="color:#777;font-size:11px;margin-bottom:6px">SANCTION TYPE</div>
+                <div style="font-weight:800;text-transform:uppercase">${escapeHtml(ban.ban_type||'Unknown')}</div>
+              </div>
+
+              <div style="
+                margin-top:25px;
+                padding:15px;
+                background:#111114;
+                color:#999;
+                font-size:12px;
+                line-height:1.6;
+              ">
+                This restriction remains active until it expires or is revoked by an authorised United Studios moderator.
+              </div>
+
+              <div style="
+                margin-top:25px;
+                color:#555;
+                font-size:10px;
+                letter-spacing:2px;
+                text-align:center;
+              ">UNITED STUDIOS © SECURITY ENFORCEMENT SYSTEM</div>
+
+            </div>
+          </div>
+        `;
+      }
+    },0);
+  }
 });
 })();
 </script>
