@@ -1,0 +1,1362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>United Studios Launcher</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap">
+<style>
+:root{--bg:#101014;--bar:#0d0d10;--panel:#292a2e;--field:#202024;--text:#f2f2f3;--muted:#a9a9ad;--line:#2a2a2e;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,"Segoe UI",Arial,sans-serif}
+::-webkit-scrollbar{width:8px}::-webkit-scrollbar-thumb{background:#3a3a3e;border-radius:4px}::-webkit-scrollbar-track{background:var(--bg)}
+.titlebar{position:fixed;inset:0 0 auto 0;height:38px;background:var(--bar);z-index:40;display:flex;justify-content:flex-end;align-items:center;gap:27px;padding:0 20px;color:#d9d9db;font-size:16px}
+.titlebar span{width:14px;text-align:center;line-height:1}
+.sidebar{position:fixed;left:0;top:38px;bottom:0;width:308px;padding:37px 13px 0;background:var(--bg);z-index:10}
+.logo{width:44px;height:50px;margin:0 auto 38px;background:#f4f4f5;color:#111;clip-path:polygon(0 0,100% 0,100% 80%,50% 100%,0 80%);display:flex;flex-direction:column;align-items:center;justify-content:center;padding-bottom:6px;font-weight:900;font-size:12.5px;line-height:1;letter-spacing:-.4px}
+.logo small{font-size:7px;letter-spacing:.3px;margin-top:2px}
+.nav{height:74px;margin-bottom:5px;border-radius:9px;display:flex;align-items:center;gap:33px;padding:0 32px;color:#b3b3b7;font-size:18px;font-weight:600;cursor:pointer;transition:background .15s}
+.nav:hover{background:#1b1b1f}.nav.active{background:#303034;color:var(--text)}
+.nav svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.7;flex:none}
+.nav .u{width:24px;height:24px;border-radius:50%;background:#b0b0b4;color:#222;display:grid;place-items:center;font-weight:900;font-size:14px;flex:none}
+.dl{position:fixed;left:35px;bottom:24px;width:46px;height:46px;border:2px solid #3a3b3f;border-radius:50%;display:grid;place-items:center;color:#ddd}
+.dl svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8}
+main{margin-left:361px;padding:76px 52px 60px 0;max-width:1556px}
+.topbar{height:50px;display:flex;align-items:center;margin-bottom:37px}
+.back{width:20px;margin-left:11px;margin-right:21px;color:#7c7c80;font-size:32px;line-height:1;transform:translateY(-3px)}
+.search{width:288px;height:50px;border-radius:25px;background:var(--field);display:flex;align-items:center;gap:18px;padding:0 17px;font-size:17px;color:#b6b6ba}
+.search svg{width:17px;height:17px;stroke:#b0b0b4;fill:none;stroke-width:1.8}
+.tab{margin-left:37px;font-size:18px;font-weight:500;color:#a9a9ad;cursor:pointer}.tab.sel{color:#f2f2f3}
+.actions{margin-left:auto;display:flex;align-items:center;gap:34px;color:#cfcfd2}
+.actions svg{width:26px;height:26px;stroke:currentColor;fill:none;stroke-width:1.6}
+.sep{width:1px;height:42px;background:#313135;margin:0 -4px}
+.avatar{width:50px;height:50px;margin-left:-12px;border-radius:50%;background:linear-gradient(145deg,#7ee6e8,#5fe27a);color:#12242a;display:grid;place-items:center;font-size:19px;position:relative}
+.avatar:after{content:"";position:absolute;right:0;bottom:1px;width:11px;height:11px;border-radius:50%;background:#8fdc2a;border:2px solid var(--bg)}
+.hero{height:498px;border:1px solid var(--line);border-radius:14px;overflow:hidden;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:
+radial-gradient(ellipse at 74% 40%,rgba(165,118,50,.2),transparent 24%),
+radial-gradient(ellipse at 50% 50%,rgba(60,58,58,.18),transparent 45%),
+linear-gradient(110deg,#07080a,#111114 48%,#08090b)}
+.hero:before{content:"";position:absolute;inset:0;opacity:.8;background:
+linear-gradient(103deg,transparent 0 6%,rgba(190,190,190,.1) 6.1%,transparent 6.5% 14%,rgba(160,160,160,.08) 14.2%,transparent 14.5% 66%,rgba(170,170,170,.08) 66.2%,transparent 66.5%),
+repeating-linear-gradient(87deg,transparent 0 120px,rgba(180,180,180,.05) 122px,transparent 126px 215px)}
+.shard{position:absolute;right:11%;top:-2px;width:20%;height:56%;background:linear-gradient(160deg,#d9b169,#8c6a33 40%,rgba(120,90,40,.2) 80%);clip-path:polygon(0 8%,100% 38%,55% 100%,38% 60%);opacity:.85}
+.bolt{position:absolute;left:29.5%;bottom:14%;width:60px;height:86px;background:linear-gradient(160deg,#e0b858,#8a6729);clip-path:polygon(60% 0,0 58%,40% 58%,26% 100%,100% 38%,58% 38%);opacity:.85}
+.hero-in{position:relative;z-index:2;margin-top:-12px}
+.hero h1{margin:0;font-size:52px;line-height:1;font-weight:800;letter-spacing:-2px}
+.sale{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:8px;font-size:22px;font-weight:700;letter-spacing:3px}
+.sale:before,.sale:after{content:"";width:88px;height:2px;background:#2f2e33}
+.dates{margin-top:54px;font-size:13px;font-weight:700;color:#c4c1c1}
+.sub{margin-top:15px;font-size:20px;color:#b8b6b8}
+.save{margin-top:30px;height:49px;width:126px;border:0;border-radius:9px;background:#fff;color:#222;font:500 17px Inter,Arial,sans-serif;cursor:pointer;transition:transform .15s}
+.save:active{transform:scale(.97)}.save:disabled{opacity:.7;cursor:default}
+.lower{margin-top:81px;display:grid;grid-template-columns:minmax(0,1fr) 224px;gap:25px;align-items:start}
+.feature{height:560px;border-radius:16px;overflow:hidden;position:relative;background:linear-gradient(180deg,#d2c19f,#bba682)}
+.feature .brush{position:absolute;left:0;top:0;width:40%;height:24%;background:linear-gradient(120deg,#26436b,#35568a);clip-path:polygon(0 0,100% 0,88% 12%,60% 20%,34% 45%,0 70%)}
+.feature .map{position:absolute;inset:0;background:radial-gradient(circle at 70% 18%,rgba(255,255,255,.18),transparent 30%),repeating-linear-gradient(80deg,transparent 0 60px,rgba(110,90,60,.08) 61px,transparent 63px)}
+.c1,.c2{position:absolute;bottom:-90px;border-radius:50% 50% 30% 30%}
+.c1{left:45%;width:15%;height:62%;background:radial-gradient(ellipse at 50% 30%,#5a8ae0,#2b4f9e 60%,#1b2f66)}
+.c2{left:68%;width:16%;height:64%;background:radial-gradient(ellipse at 50% 30%,#f1cf6a,#c0912a 60%,#7c5a17)}
+.feature:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.35),transparent 40%)}
+.ftitle{position:absolute;left:49px;top:284px;z-index:2;font-size:62px;font-weight:900;letter-spacing:-3px;color:#fff;text-shadow:0 3px 0 #1a1a1e}
+.ftitle small{display:block;margin-top:2px;font-size:13px;letter-spacing:1px;font-weight:700;text-shadow:none}
+.side{display:flex;flex-direction:column;gap:5px}
+.card{height:115px;border-radius:9px;display:flex;align-items:center;gap:19px;padding:0 19px;font-size:17px;font-weight:500;line-height:24px;cursor:pointer;transition:background .15s}
+.card:hover{background:#1d1d21}
+.card.on{background:linear-gradient(90deg,#3a3b40 0 129px,#2e2f33 129px)}
+.card i{width:50px;height:66px;border-radius:4px;flex:none}
+.nav{position:relative}.nav.dot:before{content:"";position:absolute;left:64px;top:17px;width:7px;height:7px;border-radius:50%;background:#26a8ff}
+body.lib .tab{display:none}
+.lib-title{display:flex;align-items:center;gap:19px;height:63px;margin:13px 0 41px;font-size:52px;font-weight:800;letter-spacing:-2.5px}
+.lib-title svg{width:24px;height:24px;stroke:#e8e8ea;fill:none;stroke-width:2;margin-top:6px}
+.banner{height:180px;border-radius:10px;background:#1f1f23;position:relative}
+.bico{position:absolute;left:66px;top:62px;width:76px;height:52px;border-radius:4px;background:linear-gradient(135deg,#e24fd9,#8a2fc4);transform:skewY(-12deg) rotate(-4deg);box-shadow:0 -14px 22px rgba(210,230,90,.25)}
+.bico:after{content:"";position:absolute;left:28px;top:-8px;width:22px;height:22px;border-radius:50%;background:#e8e0f0}
+.bt{position:absolute;left:192px;top:22px;right:40px}.bt b{font-size:18px;font-weight:700}.bt p{margin:4px 0 0;font-size:19px;line-height:24px;color:#b4b4b8;max-width:1270px}
+.bb{position:absolute;right:19px;bottom:20px;display:flex;gap:10px}
+.bb button{height:40px;border-radius:6px;font:500 18px Inter,Arial,sans-serif;cursor:pointer}
+.dis{width:98px;background:transparent;color:#f2f2f3;border:1px solid #6a6a6e}.cre{width:198px;border:0;background:#26bbff;color:#101014}
+.ltabs{display:flex;align-items:center;gap:37px;height:40px;margin-top:51px;font-size:20px;font-weight:500;color:#a9a9ad}
+.lt{height:40px;display:flex;align-items:center;cursor:pointer;border-bottom:3px solid transparent;padding-top:3px}.lt.on{color:#f2f2f3;border-color:#26bbff}
+.plus{width:30px;height:30px;margin-left:15px;border:2px solid #eee;border-radius:50%;display:grid;place-items:center;color:#eee;font-size:24px;line-height:1;cursor:pointer}
+.lgrid{display:grid;grid-template-columns:minmax(0,1fr) 356px;gap:25px;margin-top:45px;align-items:start}
+.sort{height:40px;display:flex;align-items:center;gap:15px;font-size:19px;color:#a9a9ad;margin-bottom:29px}.sort b{font-weight:500;color:#f2f2f3;display:flex;align-items:center;gap:12px}
+.sort svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2}
+.views{margin-left:auto;display:flex;gap:10px}.views span{width:40px;height:40px;border-radius:6px;display:grid;place-items:center;color:#cfcfd2;cursor:pointer}.views span.on{background:#252a35;color:#26a8ff}
+.views svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:40px}
+#cards>div{cursor:pointer}
+.art{height:334px;position:relative;overflow:hidden;border-radius:2px}
+.emb{position:absolute;left:50%;top:50%;width:74px;height:74px;margin:-37px 0 0 -37px;border-radius:50%;background:#fff;display:grid;place-items:center;color:#111;font-weight:900;font-size:38px}
+.emb.r{background:transparent;border:5px solid #fff;color:#fff;font-size:28px}
+.cn{display:flex;align-items:center;margin-top:14px;font-size:20px;font-weight:700;letter-spacing:-.3px}.cn svg{margin-left:auto;width:24px;height:24px;fill:#ddd}
+.cs{margin-top:5px;font-size:15px;color:#a9a9ad;display:flex;gap:8px;align-items:center}
+.filters{border:1px solid #2a2a2e;border-radius:14px;background:#17171b;overflow:hidden}
+.filters h3{margin:0;padding:0 20px;height:42px;display:flex;align-items:center;font-size:20px;font-weight:700}
+.fin{margin:7px 20px 20px;height:50px;border-radius:4px;background:#26262a;display:flex;align-items:center;gap:18px;padding:0 18px;color:#b0b0b4;font-size:16px}
+.fin svg{width:16px;height:16px;stroke:#ccc;fill:none;stroke-width:1.8}.fin input{flex:1;background:none;border:0;outline:0;color:#f2f2f3;font:16px Inter,Arial,sans-serif}
+.fr{height:79px;border-top:1px solid #2a2a2e;display:flex;align-items:center;justify-content:space-between;padding:0 20px 0 21px;font-size:19px;font-weight:500;color:#eee;cursor:pointer}.fr.m{height:65px;color:#b4b4b8}
+.fr svg{width:20px;height:20px;stroke:#ddd;fill:none;stroke-width:1.8}
+#hub{position:fixed;inset:38px 0 0 0;z-index:30;background:#101014;display:none}#hub.open{display:block}
+.hs{position:absolute;left:0;top:0;bottom:0;width:295px;background:#121216;border-right:1px solid #26262a}
+.hb{display:flex;align-items:center;gap:22px;height:103px;padding-left:40px;font-size:20px;font-weight:500}.hb .logo{margin:0;flex:none}
+.hi{height:74px;display:flex;align-items:center;gap:30px;padding-left:49px;color:#aaa;font-size:17px;cursor:pointer}.hi:hover,.hi.on{color:#fff}
+.hi svg{width:26px;height:26px;stroke:#888;fill:none;stroke-width:1.6}.hi .u{width:26px;height:26px;border-radius:50%;background:#eee;color:#111;display:grid;place-items:center;font-weight:900;font-size:14px;position:relative}.hi .u:after{content:'';position:absolute;right:-5px;top:-4px;width:8px;height:8px;border-radius:50%;background:#f08a00}
+.hbot{position:absolute;left:0;right:0;bottom:0}
+.ht{position:absolute;left:295px;right:0;top:0;height:76px;border-bottom:1px solid #2a2a2e;display:flex}
+.tb{display:flex;align-items:center;padding:0 25px;font-size:21px;color:#aaa;cursor:pointer;height:76px;border-bottom:4px solid transparent}.tb.on{background:#26262a;color:#fff;border-color:#f0a800}
+.yb{position:absolute;right:53px;top:8px;height:60px;width:246px;background:#e8a90b;border-radius:3px;display:flex;color:#1b1405;line-height:1.15;cursor:pointer}.yl{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:20px}.yl b{font-size:23px}.yr{width:43px;border-left:1px solid #8a6200;display:grid;place-items:center;font-size:18px}
+.hc{position:absolute;left:295px;right:0;top:76px;bottom:0;overflow:auto;background:linear-gradient(180deg,#000,#010208 28%,#0c1245 62%,#3a2478)}.hi2{position:relative;min-height:964px}
+.hl{position:absolute;left:122px;top:108px;display:flex;align-items:center;gap:18px;font-size:70px;font-weight:900;letter-spacing:-1px}.hl i{width:84px;height:84px;border:9px solid #fff;border-radius:50%;display:block;position:relative}.hl i:after{content:'';position:absolute;inset:14px;background:#fff;transform:rotate(45deg)}
+.hbtn{position:absolute;left:123px;top:241px;width:500px;height:101px;display:flex;background:#0a9bd3;border-radius:3px;overflow:hidden;cursor:pointer}.hbtn span{flex:1;display:grid;place-items:center;font-size:40px;font-weight:700}.hbtn em{width:62px;background:#0a7fb0;display:grid;place-items:center;font-style:normal;font-size:32px}
+.hsel{position:absolute;left:122px;top:363px;width:242px;height:52px;border:2px solid #1a9be0;border-radius:3px;display:flex;align-items:center;padding-left:13px;font-size:23px;font-weight:700;gap:18px;background:#000}.hsel u{margin-left:auto;width:44px;text-decoration:none;border-left:2px solid #fff;text-align:center;font-size:18px;height:28px;line-height:28px}
+.htt{position:absolute;left:122px;top:615px;font-size:33px;font-weight:700}.hd{position:absolute;left:122px;top:652px;width:870px;font-size:23px;line-height:31px;color:#f0f0f4}
+.gpu{position:absolute;right:30px;top:290px;width:760px;max-width:55%}
+@media(max-width:900px){.hs,.gpu{display:none}.ht,.hc{left:0}.hl{font-size:36px;left:20px}.hbtn,.hsel,.htt,.hd{left:20px}.hd{width:calc(100% - 40px)}.yb{display:none}}
+@media(max-width:1100px){.lgrid{grid-template-columns:1fr}.filters{display:none}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:1100px){.sidebar{width:230px}.nav{padding:0 20px;gap:20px}main{margin-left:260px;padding-right:24px}.tab{margin-left:22px}.actions{gap:18px}.lower{grid-template-columns:minmax(0,1fr) 190px}}
+@media(max-width:760px){.sidebar{width:72px;padding:20px 8px}.logo{margin-bottom:24px}.nav{font-size:0;padding:0;justify-content:center;gap:0;height:56px}.dl{left:13px}main{margin-left:72px;padding:70px 14px 40px 14px}.tab,.actions svg:nth-child(-n+2),.sep{display:none}.search{width:170px}.hero{height:340px}.hero h1{font-size:32px}.sub{font-size:14px;padding:0 12px}.lower{grid-template-columns:1fr;margin-top:30px}.side{display:none}.feature{height:380px}.ftitle{top:150px;font-size:44px}}
+</style>
+</head>
+<body class="lib">
+
+<!-- LOGIN SCREEN -->
+<style>
+#login{position:fixed;inset:38px 0 0 0;z-index:35;background:#101014;overflow:auto}#login.gone{display:none}
+.lc{width:701px;max-width:calc(100% - 24px);margin:38px auto 60px;background:#18181c;border:1px solid #232328;border-radius:40px;padding:60px 60px 56px;text-align:center}
+.lc .logo{margin:0 auto 30px;width:48px;height:54px}
+.lc h2{margin:0 0 40px;font-size:30px;font-weight:700;letter-spacing:-1px}
+.lin{width:100%;height:58px;border-radius:10px;border:1px solid #3d3d42;background:#18181c;color:#f2f2f3;font:22px Inter,Arial,sans-serif;padding:0 25px;outline:0}.lin:focus{border-color:#26bbff}
+.lcont{width:100%;height:59px;margin-top:25px;border:0;border-radius:8px;background:#26bbff;color:#101014;font:500 22px Inter,Arial,sans-serif;letter-spacing:.5px;cursor:pointer}
+.lnew{margin:23px 0 33px;font-size:19px;color:#b4b4b8}.lc a{color:#26a8e8;text-decoration:underline;cursor:pointer}
+.lc hr{border:0;border-top:1px solid #2a2a2e;margin:0 0 37px}
+.lc h4{margin:0;font-size:22px;font-weight:700}.lc .l2{font-size:19px;color:#a9a9ad;margin:9px 0 22px}
+.pg{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.pv{height:126px;border-radius:14px;background:#1f1f24;border:1px solid #2a2a2f;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;font-size:14px;font-weight:700;line-height:17px;cursor:pointer;transition:background .15s}.pv:hover{background:#27272d}.pv.s{height:109px}
+.pv i{width:50px;height:50px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:22px;font-weight:900}
+.lgear{position:fixed;left:41px;bottom:30px;width:20px;height:20px;stroke:#ddd;fill:none;stroke-width:2}
+@media(max-width:600px){.lc{padding:38px 22px;border-radius:24px}.lc h2{font-size:25px}.lin,.lcont{font-size:18px}.pg{gap:7px}.pv{font-size:12px}.lgear{left:18px;bottom:18px}}
+</style>
+<div id='login'>
+<div class='lc'>
+<div class='logo'>UNITED<small>STUDIOS</small></div>
+<h2>Sign in to United Studios</h2>
+<form id='lform' novalidate>
+<input class='lin' id='lem' type='email' placeholder='Email address' aria-label='Email address' autocomplete='email'>
+<button class='lcont' id='lgo'>Email me a sign-in link</button>
+</form>
+<button class='alt' data-provider='google'>Continue with Google</button>
+<button class='alt' data-provider='discord'>Continue with Discord</button>
+<p id='lmsg' role='status'></p>
+</div></div>
+<style>.alt{width:100%;height:48px;margin-top:12px;border-radius:8px;border:1px solid #3d3d42;background:#222228;color:#f2f2f3;font:600 16px Inter,Arial,sans-serif;cursor:pointer}.alt[data-provider=discord]{background:#5865f2;border-color:#5865f2;color:#fff}#lmsg{min-height:20px;margin:16px 0 0;font-size:14px;color:#c9c9ce}</style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+(function(){
+// Paste your two values from the Supabase dashboard here. Use the public (anon / publishable) key, never the secret one.
+const SUPABASE_URL='https://gwzdyqyedcklaztvmpfn.supabase.co';
+const SUPABASE_KEY='sb_publishable_HFZmduJaxNJu3UuiwcZ2vQ_-JNqQa6P';
+const $=id=>document.getElementById(id);
+const say=t=>$('lmsg').textContent=t;
+const db=SUPABASE_URL&&SUPABASE_KEY&&window.supabase?window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{flowType:'pkce'}}):null;
+const back=location.origin+location.pathname;
+const notReady=()=>say(SUPABASE_URL&&SUPABASE_KEY?'Sign-in could not load. Check your connection and refresh.':'Sign-in is not set up yet. Add your Supabase URL and key to this file.');
+$('lform').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const em=$('lem');
+  if(!em.value.trim()||!em.checkValidity()){say('Enter a valid email address.');em.focus();return}
+  if(!db)return notReady();
+  say('Sending…');
+  const {error}=await db.auth.signInWithOtp({email:em.value.trim(),options:{emailRedirectTo:back}});
+  say(error?error.message:'Check your email for the sign-in link.');
+});
+document.querySelectorAll('.alt').forEach(b=>b.addEventListener('click',async()=>{
+  if(!db)return notReady();
+  const {data,error}=await db.auth.signInWithOAuth({provider:b.dataset.provider,options:{redirectTo:back,skipBrowserRedirect:true}});
+  if(data&&data.url){window.open(data.url);say('Finish signing in in your browser.')}
+  if(error)say(error.message);
+}));
+window.db=db;
+if(!db){notReady();return}
+db.auth.onAuthStateChange((event,session)=>{
+  window.launcher?.setSession(session?.access_token || null);
+  $('login').classList.toggle('gone',!!session);
+  const a=document.querySelector('.avatar');
+  if(!session||!a)return;
+  const name=session.user.user_metadata.full_name||session.user.email||'U';
+  a.textContent=name[0].toUpperCase();
+  a.title='Signed in as '+name+'. Click to sign out.';
+  a.style.cursor='pointer';
+  a.onclick=async()=>{if(confirm('Sign out?')){await db.auth.signOut();location.reload()}};
+});
+})();
+</script>
+
+<div class="titlebar"><span>&minus;</span><span>&#9633;</span><span>&times;</span></div>
+<aside class="sidebar">
+  <div class="logo">UNITED<small>STUDIOS</small></div>
+  <div class="nav"><svg viewBox="0 0 24 24"><path d="M5 8h14l1 13H4L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>Store</div>
+  <div class="nav active"><svg viewBox="0 0 24 24"><path d="M4 3v18M9 3v18M13 4l7 1.5v14L13 21z"/></svg>Library</div>
+  <div class="nav dot"><span class="u">U</span>Studio Tools</div>
+  <div class="nav"><svg viewBox="0 0 24 24"><path d="M4 17 15 6l5 1-2 5-11 8-3-1z"/><path d="m13 8 3 3M4 14h6"/></svg>Market</div>
+  <div class="dl"><svg viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg></div>
+</aside>
+<main>
+  <header class="topbar">
+    <div class="back">&lsaquo;</div>
+    <div class="search"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg>Search store</div>
+    <div class="tab sel">Discover</div><div class="tab">Browse</div><div class="tab">News</div>
+    <div class="actions">
+      <svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg>
+      <svg viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M12 8v13M2 12h20M12 8C7 8 5 5 7 3c3-2 5 5 5 5Zm0 0c5 0 7-3 5-5-3-2-5 5-5 5Z"/></svg>
+      <svg viewBox="0 0 24 24"><path d="M2 3h2l2.5 13h12L21 7H5"/><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/></svg>
+      <span class="sep"></span>
+      <svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h11M4 18h7"/><circle cx="18" cy="16" r="3"/></svg>
+      <div class="avatar">F</div>
+    </div>
+  </header>
+
+  <div id="v-store" hidden><section class="hero">
+    <div class="shard"></div>
+    <div class="hero-in">
+      <h1>PROJECT LONDON</h1>
+      <div class="sale">PRE-ORDER</div>
+      <div class="dates">AVAILABLE ONLY ON UNITED STUDIOS</div>
+      <div class="sub">Step into a reimagined city. Own it for £49.99.</div>
+      <button class="save" id="save" data-buy>Buy Now</button>
+    </div>
+  </section>
+  <section class="lower">
+    <div class="feature">
+      <div class="map"></div><div class="brush"></div><div class="c1"></div><div class="c2"></div>
+      <div class="ftitle">PROJECT LONDON<small>THE ONLY GAME ON SALE</small></div>
+    </div>
+    <div class="side">
+      <div class="card on" data-buy><i style="background:linear-gradient(160deg,#2a3f6b,#c9a24a)"></i><span>Project London<br>£49.99</span></div>
+    </div>
+  </section></div>
+
+  <div id="v-lib">
+    <div class="lib-title">Library<svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.5-5.8M20 4v5h-5"/></svg></div>
+    <div class="banner" id="banner"><div class="bico"></div>
+      <div class="bt"><b>Stay organized with favorites and collections</b><p>Too many titles in your library to easily find what you want? Start by creating custom collections, change their order via drag and drop or put your favorite games into one place with a simple click of a heart!</p></div>
+      <div class="bb"><button class="dis" id="dis">Dismiss</button><button class="cre">Create A Collection</button></div></div>
+    <div class="ltabs"><span class="lt on">All</span><span class="lt">Favorites</span><span class="plus">+</span></div>
+    <div class="lgrid"><div>
+      <div class="sort">Sort by: <b>Recently Purchased <svg viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></svg></b>
+        <div class="views"><span class="on"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></span><span><svg viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h1M3 12h1M3 18h1"/></svg></span></div></div>
+      <div class="cards" id="cards">
+        <div data-n="united engine"><div class="art" style="background:linear-gradient(180deg,#7a5578,#d9987a 32%,#5a4a58 50%,#2c2a36 75%,#3a3340)"><div class="emb">U</div></div><div class="cn">United Engine</div><div class="cs">&#8599; Go to Hub</div></div>
+        <div data-n="scanlab 2.2"><div class="art" style="background:radial-gradient(circle at 50% 100%,#2a3340 0 18%,transparent 19%),linear-gradient(180deg,#04060d,#0a1a55 70%,#0b2a7a)"><div class="emb r">&#10022;</div></div><div class="cn">ScanLab 2.2<svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></div><div class="cs">&#9654; Launch</div></div>
+        <div data-n="capturekit 1.4.2"><div class="art" style="background:linear-gradient(180deg,#f0eee8,#b9bba8 40%,#6d6c4a 75%,#4a4426)"><div class="emb r">&#10022;</div></div><div class="cn">CaptureKit 1.4.2<svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></div><div class="cs">&#8595; Install</div></div>
+        <div data-n="capturekit 1.5.1"><div class="art" style="background:linear-gradient(180deg,#8fb8e0,#c9d6e0 30%,#a29a88 52%,#7a8a3c 70%,#5a6a2a)"><div class="emb r">&#10022;</div></div><div class="cn">CaptureKit 1.5.1<svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></div><div class="cs">&#8595; Install</div></div>
+      </div></div>
+      <aside class="filters"><h3>Filters</h3>
+        <div class="fin"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><input id="ft" placeholder="Title"></div>
+        <div class="fr m">Installed (2)</div>
+        <div class="fr">Genre<svg viewBox="0 0 24 24"><path d="m4 9 8 8 8-8"/></svg></div>
+        <div class="fr">Features<svg viewBox="0 0 24 24"><path d="m4 9 8 8 8-8"/></svg></div>
+        <div class="fr">Types<svg viewBox="0 0 24 24"><path d="m4 9 8 8 8-8"/></svg></div>
+        <div class="fr">Platform<svg viewBox="0 0 24 24"><path d="m4 9 8 8 8-8"/></svg></div>
+      </aside></div>
+  </div>
+</main>
+
+<div id="hub">
+<aside class="hs"><div class="hb"><div class="logo">UNITED<small>STUDIOS</small></div>United Studios</div>
+<div class="hi" data-go="0"><svg viewBox="0 0 24 24"><path d="M5 8h14l1 13H4L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>Store</div>
+<div class="hi" data-go="1"><svg viewBox="0 0 24 24"><path d="M4 3v18M9 3v18M13 4l7 1.5v14L13 21z"/></svg>Library</div>
+<div class="hi on"><span class="u">U</span>United Engine</div>
+<div class="hi"><svg viewBox="0 0 24 24"><path d="M4 17 15 6l5 1-2 5-11 8-3-1z"/><path d="m13 8 3 3M4 14h6"/></svg>Market</div>
+<div class="hbot"><div class="hi"><svg viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>Downloads</div><div class="hi"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg>Settings</div><div class="hi"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Faze_Khydc-45</div></div></aside>
+<div class="ht"><div class="tb">News</div><div class="tb">Samples</div><div class="tb">Library</div><div class="tb">Showcase</div><div class="tb on" id="htab">ScanLab</div>
+<div class="yb"><div class="yl"><b>Launch</b>United Engine 5.4</div><div class="yr">&#9660;</div></div></div>
+<div class="hc"><div class="hi2">
+<div class="hl"><i></i><span id="hn">SCANLAB</span></div>
+<div class="hbtn"><span id="hbtn">Launch</span><em>&#9881;</em></div>
+<div class="hsel"><span id="hver">ScanLab 2.2</span><u>&#9660;</u></div>
+<div class="htt" id="ht"></div><div class="hd" id="hd"></div>
+<svg class="gpu" viewBox="0 0 700 460"><defs><linearGradient id="gg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9a9a9c"/><stop offset="1" stop-color="#3c3c3e"/></linearGradient></defs><polygon points="90,330 560,40 700,110 240,430" fill="url(#gg)"/><polygon points="90,330 240,430 240,470 90,370" fill="#555"/><polygon points="240,430 700,110 700,150 240,470" fill="#2e2e30"/><ellipse cx="500" cy="85" rx="95" ry="52" fill="#1c1c1e" stroke="#cfcfd2" stroke-width="3"/><ellipse cx="500" cy="85" rx="55" ry="28" fill="#3a3a3c"/><g fill="none" stroke="#cfd2ff" stroke-width="1.5" opacity=".7"><path d="M20 150l40-20 20 40z"/><path d="M130 120l40-10-10 40z"/><path d="M640 280l40 10-20 40z"/><path d="M610 330l30 20-40 20z"/></g></svg>
+</div></div></div>
+
+<script>
+const navs=[...document.querySelectorAll('.nav')];
+navs.forEach((n,i)=>n.addEventListener('click',()=>{navs.forEach(x=>x.classList.remove('active'));n.classList.add('active');if(i<2){const lib=i===1;document.getElementById('v-store').hidden=lib;document.getElementById('v-lib').hidden=!lib;document.body.classList.toggle('lib',lib);scrollTo(0,0)}}));
+document.getElementById('dis').addEventListener('click',()=>{document.getElementById('banner').style.display='none'});
+document.querySelectorAll('.lt').forEach(t=>t.addEventListener('click',()=>{document.querySelectorAll('.lt').forEach(x=>x.classList.remove('on'));t.classList.add('on')}));
+document.querySelectorAll('.views span').forEach(v=>v.addEventListener('click',()=>{document.querySelectorAll('.views span').forEach(x=>x.classList.remove('on'));v.classList.add('on')}));
+document.getElementById('ft').addEventListener('input',e=>{const q=e.target.value.toLowerCase();document.querySelectorAll('#cards>div').forEach(c=>{c.style.display=c.dataset.n.includes(q)?'':'none'})});
+document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.remove('sel'));t.classList.add('sel')}));
+let owned=false;
+function buy(){const t=document.getElementById('save');if(!owned){owned=true;APPS['project london']={n:'Project London',v:'Project London 1.0',b:'Install',t:'Welcome to Project London',d:'Project London is a story-driven open-world adventure set in a reimagined city of the near future. Explore every borough, uncover its secrets and shape the fate of the capital. Only available on United Studios.'};const d=document.createElement('div');d.dataset.n='project london';d.innerHTML='<div class="art" style="background:linear-gradient(180deg,#1b2a4a,#c9a24a 70%,#2a2418)"><div class="emb r">&#10022;</div></div><div class="cn">Project London<svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></div><div class="cs">&#8595; Install</div>';document.getElementById('cards').prepend(d);bindCard(d)}t.textContent='Purchased';t.disabled=true;document.querySelector('.card.on span').innerHTML='Project London<br>Owned'}
+document.querySelectorAll('[data-buy]').forEach(b=>b.addEventListener('click',buy));
+const APPS={'united engine':{n:'United Engine',v:'United Engine 5.4',b:'Launch',t:'United Engine 5.4 is here',d:'United Engine is a real-time 3D creation platform for building games, films and interactive experiences. This release brings faster world building, improved lighting and a refreshed editor made for large teams.'},'scanlab 2.2':{n:'ScanLab',v:'ScanLab 2.2',b:'Launch',t:'CaptureKit is now ScanLab',d:'ScanLab is a desktop photogrammetry and scanning application that creates ultra-realistic 3D models from photos or laser scans. It is powerful enough to process immersive, high-fidelity environments, but also built for efficiency. Its companion app, ScanLab Mobile, puts the power of ScanLab in your pocket.'},'capturekit 1.4.2':{n:'CaptureKit',v:'CaptureKit 1.4.2',b:'Install',t:'CaptureKit 1.4.2',d:'CaptureKit turns photos into detailed 3D models. Install this version to keep working on projects started in earlier releases.'},'capturekit 1.5.1':{n:'CaptureKit',v:'CaptureKit 1.5.1',b:'Install',t:'CaptureKit 1.5.1',d:'The latest CaptureKit adds faster alignment and better texture output for large photo sets. Install it to start new scans.'}};
+const hub=document.getElementById('hub');
+function bindCard(c){c.addEventListener('click',()=>{const a=APPS[c.dataset.n];document.getElementById('hn').textContent=a.n.toUpperCase();document.getElementById('htab').textContent=a.n;document.getElementById('hbtn').textContent=a.b;document.getElementById('hver').textContent=a.v;document.getElementById('ht').textContent=a.t;document.getElementById('hd').textContent=a.d;hub.classList.add('open')})}
+document.querySelectorAll('#cards>div').forEach(bindCard);
+hub.querySelectorAll('[data-go]').forEach(g=>g.addEventListener('click',()=>{hub.classList.remove('open');navs[+g.dataset.go].click()}));
+hub.querySelectorAll('.tb').forEach(t=>t.addEventListener('click',()=>{hub.querySelectorAll('.tb').forEach(x=>x.classList.remove('on'));t.classList.add('on')}));
+</script>
+<style>
+/* polish: tighter sizing and spacing, same layout */
+.sidebar{width:232px;padding:24px 12px 0;border-right:1px solid var(--line)}
+.logo{margin-bottom:24px}
+.nav{height:48px;gap:16px;padding:0 16px;font-size:15px}.nav svg,.nav .u{width:20px;height:20px}.nav.dot:before{left:33px;top:11px}
+.dl{left:24px;width:40px;height:40px}
+main{margin-left:232px;padding:62px 32px 48px;max-width:1500px}
+.topbar{margin-bottom:24px}.back{margin:0 16px 0 0}.search{width:240px;height:40px;font-size:14px;gap:12px}
+.tab{font-size:15px;margin-left:24px}.actions{gap:22px}.actions svg{width:21px;height:21px}.avatar{width:38px;height:38px;font-size:15px}.sep{height:28px}
+.lib-title{font-size:34px;letter-spacing:-1px;height:auto;margin:0 0 20px;gap:14px}
+.banner{height:auto;display:flex;flex-wrap:wrap;align-items:center;gap:18px;padding:18px 20px;border:1px solid var(--line)}
+.bico{position:static;flex:none;width:48px;height:34px;margin:8px}.bico:after{display:none}
+.bt{position:static;flex:1;min-width:220px}.bt b{font-size:16px}.bt p{font-size:14px;line-height:21px;max-width:640px}
+.bb{position:static}.bb button{height:36px;font-size:14px;font-weight:600}.dis{width:90px}.cre{width:170px}
+.ltabs{margin-top:24px;gap:26px;font-size:15px;border-bottom:1px solid var(--line)}.plus{width:24px;height:24px;font-size:18px;margin:0}
+.lgrid{grid-template-columns:minmax(0,1fr) 250px;margin-top:20px;gap:24px}
+.sort{font-size:14px;margin-bottom:16px}
+.cards{grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:20px}
+.art{height:auto;aspect-ratio:3/4;border-radius:10px;transition:filter .15s}#cards>div:hover .art{filter:brightness(1.15)}
+.emb{width:60px;height:60px;margin:-30px 0 0 -30px;font-size:30px}.emb.r{font-size:22px;border-width:4px}
+.cn{font-size:15px;margin-top:10px}.cs{font-size:13px}
+.filters h3{font-size:16px}.fin{height:40px;margin:4px 12px 12px;font-size:14px}.fin input{min-width:0;font-size:14px}.fr,.fr.m{height:48px;font-size:14px;padding:0 16px}.fr svg{width:16px;height:16px}
+.hero{height:420px}.lower{margin-top:24px}.feature{height:440px}
+.lc{width:520px;padding:36px;border-radius:20px;margin-top:24px}.lc h2{font-size:24px;margin-bottom:24px}
+.lin,.lcont{height:48px;font-size:16px}.lcont{margin-top:12px;font-weight:600}.lnew,.lc .l2{font-size:14px}.lc h4{font-size:16px}.pv,.pv.s{height:96px;font-size:13px}.pv i{width:38px;height:38px;font-size:17px}.lc hr{margin-bottom:24px}
+@media(max-width:1100px){.lgrid{grid-template-columns:1fr}}
+@media(max-width:760px){.sidebar{width:68px;padding:20px 8px}.nav{font-size:0;gap:0;padding:0;justify-content:center}.nav.dot:before{left:34px}.dl{left:14px}main{margin-left:68px;padding:54px 14px 40px}.search{width:100%}.back{display:none}.cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.feature{height:340px}.hero{height:340px}}
+</style>
+<style>
+[hidden]{display:none!important}
+#admin{padding-bottom:40px}#admin h2{font-size:20px;margin:32px 0 12px}
+#admin form,.dlg form{display:grid;gap:10px;max-width:560px;padding:16px;border:1px solid var(--line);border-radius:10px;margin-bottom:12px}
+#admin label{display:grid;gap:4px;font-size:13px;color:var(--muted)}
+#admin input,#admin textarea{background:var(--field);color:var(--text);border:1px solid #3d3d42;border-radius:6px;padding:9px;font:14px Inter,Arial,sans-serif;width:100%}
+.btn2{border:0;border-radius:6px;padding:10px 16px;background:#26bbff;color:#101014;font:600 14px Inter,Arial,sans-serif;cursor:pointer;justify-self:start}.btn2.red{background:#ff7b7b}.btn2.plain{background:#303034;color:#fff}.btn2:disabled{opacity:.6}
+#admin table{width:100%;border-collapse:collapse;font-size:14px}#admin td,#admin th{text-align:left;padding:8px;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+#amsg{position:sticky;top:44px;z-index:3;background:#303034;padding:10px 14px;border-radius:8px}#amsg:empty{display:none}
+dialog.dlg{background:#18181c;color:#f2f2f3;border:1px solid #3d3d42;border-radius:14px;padding:24px;width:min(480px,calc(100% - 32px))}
+</style>
+
+<style>
+.game-menu{position:fixed;z-index:1000;width:238px;padding:7px;background:#1b1b20;border:1px solid #3a3a42;border-radius:10px;box-shadow:0 14px 40px rgba(0,0,0,.55)}
+.game-menu[hidden]{display:none}
+.game-menu button{display:flex;align-items:center;width:100%;height:42px;padding:0 12px;border:0;border-radius:6px;background:transparent;color:#eee;text-align:left;font:500 14px Inter,Arial,sans-serif;cursor:pointer}
+.game-menu button:hover{background:#303038}
+.game-menu button.danger{color:#ff8585}
+.game-menu button.danger:hover{background:#3a2428}
+.game-menu .menu-sep{height:1px;background:#37373d;margin:5px 3px}
+#cards>div{cursor:pointer}
+#cards>div:focus-visible{outline:2px solid #26bbff;outline-offset:4px}
+</style>
+
+<dialog class="dlg" id="info"><h2 id="iname"></h2><p id="idesc"></p><p id="imsg"></p><button class="btn2" id="iget">Download</button> <button class="btn2 plain" id="iclose">Close</button></dialog>
+<script>
+(function(){
+const db=window.db;if(!db)return;
+const $=id=>document.getElementById(id);
+const el=(tag,props,...kids)=>{const e=Object.assign(document.createElement(tag),props);e.append(...kids);return e};
+const main=document.querySelector('main');
+const panel=el('div',{id:'admin',hidden:true});
+const msg=el('p',{id:'amsg'});msg.setAttribute('role','status');
+const body=el('div',{});
+panel.append(el('div',{className:'lib-title'},'Admin'),msg,body);main.append(panel);
+const say=t=>msg.textContent=t;
+const safeUrl=u=>/^https:\/\//i.test(u||'');
+
+// Library cards come from the database. Hidden titles are private to each signed-in user.
+let current;
+const cards=$('cards');cards.replaceChildren();
+document.querySelector('.fr.m').hidden=true;
+
+const gameMenu=el('div',{id:'gameMenu',className:'game-menu',hidden:true});
+document.body.append(gameMenu);
+const hideGameMenu=()=>{gameMenu.hidden=true};
+gameMenu.addEventListener('click',e=>e.stopPropagation());
+document.addEventListener('click',e=>{
+  if(!gameMenu.contains(e.target)&&!e.target.closest('#cards>div'))hideGameMenu();
+});
+window.addEventListener('blur',hideGameMenu);
+
+function menuAction(label,action,danger=false){
+  const b=el('button',{type:'button',className:danger?'danger':''},label);
+  b.addEventListener('click',async e=>{e.stopPropagation();hideGameMenu();try{await action()}catch(err){alert(err.message||String(err))}});
+  return b;
+}
+function openGameDetails(a){
+  current=a;
+  $('iname').textContent=a.name;
+  $('idesc').textContent=a.description||'';
+  note('');
+  $('info').showModal();
+  showState().catch(e=>note(e.message));
+}
+function showGameMenu(a,event){
+  current=a;
+  gameMenu.replaceChildren(
+    menuAction('Open game details',()=>openGameDetails(a)),
+    el('div',{className:'menu-sep'}),
+    menuAction('Remove from Library',()=>removeFromLibrary(a)),
+    menuAction('Delete Game',()=>deleteGame(a),true)
+  );
+  const width=238,height=160;
+  gameMenu.style.left=Math.max(8,Math.min(event.clientX,window.innerWidth-width-8))+'px';
+  gameMenu.style.top=Math.max(44,Math.min(event.clientY,window.innerHeight-height-8))+'px';
+  gameMenu.hidden=false;
+}
+function paint(art,url){if(safeUrl(url)){art.style.background='#222 center/cover no-repeat';art.style.backgroundImage='url("'+encodeURI(url)+'")'}}
+async function hiddenAppIds(){
+  const {data:authData,error:authError}=await db.auth.getUser();
+  if(authError)throw new Error(authError.message);
+  if(!authData.user)return new Set();
+  const {data,error}=await db.from('hidden_apps').select('app_id').eq('user_id',authData.user.id);
+  if(error)throw new Error('Could not load your library preferences: '+error.message);
+  return new Set((data||[]).map(row=>row.app_id));
+}
+async function loadApps(){
+  const {data,error}=await db.from('apps').select('*').order('created',{ascending:false});
+  if(error){cards.replaceChildren(el('p',{},'Could not load the library: '+error.message));return []}
+  let hidden;
+  try{hidden=await hiddenAppIds()}catch(err){cards.replaceChildren(el('p',{},err.message));return data||[]}
+  const visible=(data||[]).filter(a=>!hidden.has(a.id));
+  cards.replaceChildren(...visible.map(a=>{
+    const art=el('div',{className:'art'});art.style.background='#2a2a30';paint(art,a.image_url);
+    const c=el('div',{},art,el('div',{className:'cn'},a.name),el('div',{className:'cs'},'Click for options'));
+    c.dataset.n=a.name.toLowerCase();
+    c.tabIndex=0;
+    c.setAttribute('role','button');
+    c.setAttribute('aria-label',a.name+' options');
+    c.addEventListener('click',e=>{e.stopPropagation();showGameMenu(a,e)});
+    c.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();const r=c.getBoundingClientRect();showGameMenu(a,{clientX:r.left+r.width/2,clientY:r.top+r.height/2})}});
+    return c;
+  }));
+  if(!visible.length)cards.append(el('p',{},'Your library is empty.'));
+  return data||[];
+}
+async function saveHidden(a){
+  const {data:authData,error:authError}=await db.auth.getUser();
+  if(authError)throw new Error(authError.message);
+  if(!authData.user)throw new Error('Sign in before changing your library.');
+  const {error}=await db.from('hidden_apps').upsert(
+    {user_id:authData.user.id,app_id:a.id},
+    {onConflict:'user_id,app_id'}
+  );
+  if(error)throw new Error(error.message);
+}
+async function removeFromLibrary(a){
+  await saveHidden(a);
+  await loadApps();
+  $('info').close();
+}
+async function deleteGame(a){
+  if(!confirm('Delete '+a.name+' from your library and remove its installed game files from this PC?'))return;
+  if(!window.launcher||!window.launcher.deleteGame)throw new Error('Game deletion is not available in this launcher version.');
+  await window.launcher.deleteGame({id:a.id});
+  await saveHidden(a);
+  await loadApps();
+  $('info').close();
+}
+$('iclose').onclick=()=>$('info').close();
+const isExe=a=>/\.exe($|\?)/i.test(a.file_path||a.link||'');
+const inApp=a=>!!(window.launcher&&a.sha256&&isExe(a));
+async function address(a){
+  if(!a.file_path)return a.link;
+  const {data,error}=await db.storage.from('builds').createSignedUrl(a.file_path,3600,{download:a.file_path.split('/').pop()});
+  if(error)throw new Error(error.message);
+  return data.signedUrl;
+}
+// Always asks the database for the newest version before checking the file.
+async function latest(){
+  const {data,error}=await db.from('apps').select('*').eq('id',current.id).single();
+  if(error)throw new Error('Could not check for updates. Check your connection.');
+  return data;
+}
+const note=t=>$('imsg').textContent=t;
+const label={missing:'Install',stale:'Update',ready:'Play'};
+async function showState(){
+  const a=current;$('iget').disabled=true;
+  if(!inApp(a)){$('iget').textContent='Download';$('iget').disabled=!(a.file_path||a.link);return}
+  $('iget').textContent='Checking…';
+  const s=await window.launcher.state({id:a.id,sha256:a.sha256});
+  if(current!==a)return;
+  $('iget').textContent=label[s];$('iget').disabled=false;
+  note(s==='stale'?'An update is available, or the file on this PC was changed.':'');
+}
+let working=false;
+$('iget').onclick=async()=>{
+  if(working)return;working=true;$('iget').disabled=true;
+  const id=current.id;
+  try{
+    const a=await latest();
+    if(current.id!==id)return;
+    current=a;
+    if(!inApp(a)){
+      const url=await address(a);
+      if(!safeUrl(url))throw new Error('This download link is not valid.');
+      window.open(url);note('Your download is opening in the browser.');
+    }else{
+      const game={id:a.id,sha256:a.sha256};
+      if(await window.launcher.state(game)==='ready'){note('Starting…');await window.launcher.play(game)}
+      else{note('Downloading…');await window.launcher.install({...game,url:await address(a)});note('Ready to play.')}
+    }
+    const said=$('imsg').textContent;await showState();note(said);
+  }catch(e){note(e.message.replace(/^Error invoking remote method '[^']+': (Error: )?/,''));$('iget').disabled=false}
+  finally{working=false}
+};
+if(window.launcher)window.launcher.onProgress(p=>{if(current&&current.id===p.id)note('Downloading… '+p.percent+'%')});
+
+// Store banner
+const hero=document.querySelector('.hero');
+document.querySelector('.lower').hidden=true;
+document.querySelector('.sale').hidden=true;
+const old=$('save'),go=old.cloneNode();old.replaceWith(go);go.textContent='View in library';
+go.onclick=()=>document.querySelectorAll('.nav')[1].click();
+async function loadBanner(){
+  const {data}=await db.from('banner').select('*').single();
+  if(!data)return null;
+  hero.querySelector('h1').textContent=data.title;hero.querySelector('.sub').textContent=data.subtitle;
+  if(safeUrl(data.image_url)){hero.style.background='linear-gradient(rgba(0,0,0,.45),rgba(0,0,0,.45)),url("'+encodeURI(data.image_url)+'") center/cover';hero.querySelector('.shard').hidden=true}
+  return data;
+}
+
+// Admin panel
+async function fingerprint(file){
+  if(file.size>2e9)throw new Error('Files over 2 GB cannot be checked here.');
+  const bytes=await crypto.subtle.digest('SHA-256',await file.arrayBuffer());
+  return [...new Uint8Array(bytes)].map(b=>b.toString(16).padStart(2,'0')).join('');
+}
+async function upload(bucket,file){
+  const path=crypto.randomUUID()+'/'+file.name.replace(/[^\w.\-]+/g,'_');
+  const {error}=await db.storage.from(bucket).upload(path,file);
+  if(error)throw new Error('Upload failed: '+error.message);
+  return path;
+}
+const imageUrl=async file=>db.storage.from('images').getPublicUrl(await upload('images',file)).data.publicUrl;
+const check=r=>{if(r.error)throw new Error(r.error.message);if(r.data&&!r.data.length)throw new Error('Nothing changed. Are you still an admin?')};
+const field=(text,name,props={})=>el('label',{},text,el(props.rows?'textarea':'input',Object.assign({name},props)));
+function form(fields,label,save,extra){
+  const btn=el('button',{className:'btn2'},label);
+  const f=el('form',{},...fields,btn);if(extra)f.append(extra);
+  f.onsubmit=async e=>{
+    e.preventDefault();btn.disabled=true;say('Saving…');
+    try{await save(f.elements);await refresh();say('Saved.')}catch(err){say(err.message)}
+    btn.disabled=false;
+  };
+  return f;
+}
+function appForm(a){
+  const fields=[field('Name','title',{value:a?a.name:'',required:true}),field('Description','about',{rows:3,value:a?a.description:''}),
+    field('Image','image',{type:'file',accept:'image/*'}),field('Exe or zip (up to 50 MB on the free plan)','build',{type:'file',accept:'.exe,.zip'}),
+    field('Or a direct download link, for bigger files (also choose the same file above)','link',{type:'url',value:a&&a.link||'',placeholder:'https://'})];
+  let del;
+  if(a){
+    del=el('button',{type:'button',className:'btn2 red'},'Delete');
+    del.onclick=async()=>{
+      if(!confirm('Delete '+a.name+'?'))return;
+      try{check(await db.from('apps').delete().eq('id',a.id).select());if(a.file_path)await db.storage.from('builds').remove([a.file_path]);await refresh();say('Deleted.')}catch(e){say(e.message)}
+    };
+  }
+  return form(fields,a?'Save changes':'Add game',async f=>{
+    const row={name:f.title.value.trim(),description:f.about.value.trim(),link:f.link.value.trim()||null};
+    if(!row.name)throw new Error('Enter a name.');
+    if(row.link&&!safeUrl(row.link))throw new Error('The link must start with https://');
+    if(f.image.files[0])row.image_url=await imageUrl(f.image.files[0]);
+    const file=f.build.files[0];
+    if(file)row.sha256=await fingerprint(file);
+    if(row.link){row.file_path=null;if(!file&&(!a||row.link!==a.link))row.sha256=null}
+    else if(file)row.file_path=await upload('builds',file);
+    check(a?await db.from('apps').update(row).eq('id',a.id).select():await db.from('apps').insert(row).select());
+    if(a&&a.file_path&&row.file_path!==undefined&&row.file_path!==a.file_path)await db.storage.from('builds').remove([a.file_path]);
+  },del);
+}
+let isAdmin=false;
+async function refresh(){
+  const [list,banner]=await Promise.all([loadApps(),loadBanner()]);
+  if(!isAdmin)return;
+  const people=await db.from('profiles').select('*').order('joined',{ascending:false});
+  const rows=(people.data||[]).map(p=>el('tr',{},...[p.name||'-',p.email||'-',p.provider||'-',new Date(p.joined).toLocaleDateString('en-GB')].map(t=>el('td',{},t))));
+  body.replaceChildren(
+    el('h2',{},'Add a game'),appForm(),
+    el('h2',{},'Edit games'),...list.map(appForm),
+    el('h2',{},'Store banner'),form([field('Title','title',{value:banner?banner.title:'',required:true}),field('Text','about',{value:banner?banner.subtitle:''}),field('Background image','image',{type:'file',accept:'image/*'})],'Save banner',async f=>{
+      const row={title:f.title.value.trim(),subtitle:f.about.value.trim()};
+      if(f.image.files[0])row.image_url=await imageUrl(f.image.files[0]);
+      check(await db.from('banner').update(row).eq('id',1).select());
+    }),
+    el('h2',{},'Profiles ('+rows.length+')'),
+    el('table',{},el('tr',{},...['Name','Email','Signed up with','Joined'].map(t=>el('th',{},t))),...rows));
+  if(people.error)say(people.error.message);
+}
+
+// Admin button, shown only to admins. The database enforces the permissions.
+const nav=el('div',{className:'nav',hidden:true},el('span',{className:'u'},'A'),'Admin');
+document.querySelector('.sidebar').insertBefore(nav,document.querySelector('.dl'));
+const others=[...document.querySelectorAll('.sidebar .nav')].filter(n=>n!==nav);
+others.forEach(n=>n.addEventListener('click',()=>{panel.hidden=true;nav.classList.remove('active');document.querySelector('.topbar').hidden=false}));
+nav.onclick=()=>{
+  others.forEach(n=>n.classList.remove('active'));nav.classList.add('active');
+  $('v-store').hidden=$('v-lib').hidden=true;document.querySelector('.topbar').hidden=true;panel.hidden=false;scrollTo(0,0);
+};
+let loadedFor;
+db.auth.onAuthStateChange((event,session)=>{
+  const id=session&&session.user.id;
+  if(!id||id===loadedFor)return;
+  loadedFor=id;
+  setTimeout(async()=>{
+    const {data}=await db.rpc('is_admin');
+    isAdmin=data===true;nav.hidden=!isAdmin;
+    await refresh();
+  },0);
+});
+})();
+</script>
+
+<!-- USER MODERATION (lives underneath Profiles in the Admin panel) -->
+<style>
+#mod{margin-top:8px}#mod h3{font-size:17px;margin:20px 0 8px}
+#mod .note{font-size:13px;line-height:19px;color:var(--muted);max-width:760px;margin:0 0 12px}
+#mod .mrow{cursor:pointer}#mod .mrow:hover td{background:#1b1b1f}#mod .mrow.on td{background:#252a35}
+#mod .tag{display:inline-block;padding:2px 8px;border-radius:10px;background:#303034;font-size:12px;margin-right:4px}
+#mod .tag.bad{background:#4a2327;color:#ff9a9a}#mod .tag.ok{background:#1f3a2a;color:#8fe0a8}#mod .tag.ip{background:#3a3220;color:#f0c060}
+#mod code{font-size:12px;color:#c9c9ce;word-break:break-all}
+#mod .btns{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}
+#mod .wrap{overflow-x:auto}
+#mmsg{position:sticky;top:44px;z-index:3;background:#303034;padding:10px 14px;border-radius:8px;margin:0 0 10px}#mmsg:empty{display:none}
+#moddlg{width:min(520px,calc(100% - 32px))}
+#moddlg form{border:0;padding:0;max-width:none;margin:0}#moddlg h2{margin:0 0 4px;font-size:20px}#moddlg p{margin:0;font-size:14px;line-height:20px;color:#c9c9ce}
+#moddlg label{display:grid;gap:4px;font-size:13px;color:var(--muted)}
+#moddlg label.chk{display:flex;align-items:center;gap:8px;color:var(--text)}#moddlg input[type=checkbox]{width:auto}
+#moddlg input,#moddlg textarea,#moddlg select{background:var(--field);color:var(--text);border:1px solid #3d3d42;border-radius:6px;padding:9px;font:14px Inter,Arial,sans-serif;width:100%}
+#moddlg .merr{color:#ff8585;min-height:0}#moddlg .brow{display:flex;gap:10px;margin-top:4px}
+</style>
+<script>
+(function(){
+const db=window.db,panel=document.getElementById('admin');if(!db||!panel)return;
+const el=(t,p,...k)=>{const e=Object.assign(document.createElement(t),p);e.append(...k.filter(x=>x!=null&&x!==false));return e};
+const fmt=d=>d?new Date(d).toLocaleString('en-GB'):'-';
+const isActive=b=>!b.revoked_at&&(!b.expires_at||new Date(b.expires_at)>new Date());
+const roleName=r=>r==='super_admin'?'Super admin':r==='admin'?'Admin':'User';
+const tag=(t,c)=>el('span',{className:'tag'+(c?' '+c:'')},t);
+const box=el('div',{id:'mod'});panel.append(box);
+const st=el('p',{id:'mmsg'});st.setAttribute('role','status');
+const say=t=>{st.textContent=t||''};
+let me={id:null,sup:false},sel=null,lastQ='',searched=false;
+async function rpc(name,args){const r=await db.rpc(name,args);if(r.error)throw new Error(r.error.message);return r.data}
+async function run(fn){try{await fn()}catch(e){say(e.message||String(e))}}
+
+// In-app dialog (replaces prompt/alert/confirm). Resolves to the field values, or null if cancelled.
+const dlg=el('dialog',{className:'dlg',id:'moddlg'});document.body.append(dlg);
+function ask(o){return new Promise(res=>{
+  let done=false;const ins={},rows=[];
+  (o.fields||[]).forEach(f=>{
+    let i;
+    if(f.type==='select')i=el('select',{name:f.name},...f.options.map(x=>el('option',{value:x[0]},x[1])));
+    else if(f.type==='textarea')i=el('textarea',{name:f.name,rows:3,maxLength:1000});
+    else i=el('input',{name:f.name,type:f.type||'text'});
+    if(f.type==='checkbox')i.checked=!!f.value;else if(f.value!=null)i.value=f.value;
+    const chk=f.type==='checkbox';
+    ins[f.name]=i;rows.push([f,el('label',{className:chk?'chk':''},...(chk?[i,f.label]:[f.label,i]))]);
+  });
+  const read=()=>{const v={};Object.keys(ins).forEach(k=>{v[k]=ins[k].type==='checkbox'?ins[k].checked:ins[k].value});return v};
+  const sync=()=>{const v=read();rows.forEach(([f,l])=>{if(f.showIf)l.hidden=!f.showIf(v)})};
+  const err=el('p',{className:'merr'});
+  const ok=el('button',{className:'btn2'+(o.danger?' red':''),type:'submit'},o.confirm||'Confirm');
+  const no=el('button',{className:'btn2 plain',type:'button'},'Cancel');
+  const f=el('form',{},el('h2',{},o.title),...(o.text?[el('p',{},o.text)]:[]),...rows.map(r=>r[1]),err,el('div',{className:'brow'},ok,no));
+  const finish=v=>{if(done)return;done=true;res(v);if(dlg.open)dlg.close()};
+  no.onclick=()=>finish(null);
+  f.oninput=f.onchange=sync;
+  f.onsubmit=e=>{e.preventDefault();const v=read(),m=o.validate&&o.validate(v);if(m){err.textContent=m;return}finish(v)};
+  dlg.onclose=()=>finish(null);
+  dlg.replaceChildren(f);sync();dlg.showModal();
+})}
+
+// Layout
+const q=el('input',{type:'search',placeholder:'Search by username, email or user ID',name:'q','aria-label':'Search users'});
+const sform=el('form',{},q,el('button',{className:'btn2',type:'submit'},'Search'));
+const resBox=el('div',{className:'wrap'}),det=el('div',{}),admBox=el('div',{className:'wrap'});
+box.append(
+  el('h2',{},'User moderation'),
+  el('p',{className:'note'},'Search for a user, select them to see their ban and role history, and issue or revoke bans. All permission checks are enforced by the database; hidden buttons are only a convenience. Raw IP addresses are never shown or stored. IP restrictions use a keyed hash of a user\u2019s most recently seen IP, and have limits: shared networks (homes, schools, mobile carriers, VPNs) can catch innocent users, changing IP or using a VPN evades them, and they only apply to accounts once they open the launcher.'),
+  st,sform,resBox,det,el('h3',{},'Administrators'),admBox);
+
+sform.onsubmit=e=>{e.preventDefault();run(()=>search(q.value))};
+async function search(text){
+  lastQ=text;searched=true;say('Searching…');
+  const rows=await rpc('search_users',{p_query:text,p_limit:25});
+  renderResults(rows||[]);say('');
+}
+function banStatus(u){
+  if(!u.u_ban_id)return tag('No active ban','ok');
+  return tag(u.u_ban_type==='permanent'?'Banned (permanent)':'Banned until '+fmt(u.u_ban_expires),'bad');
+}
+function renderResults(rows){
+  if(!rows.length){resBox.replaceChildren(el('p',{},'No users found.'));return}
+  resBox.replaceChildren(el('table',{},
+    el('tr',{},...['Username','Email','Provider','Joined','Account ID','Status',''].map(t=>el('th',{},t))),
+    ...rows.map(u=>{
+      const b=el('button',{className:'btn2 plain',type:'button'},'Select');
+      const tr=el('tr',{className:'mrow'+(sel&&sel.u_id===u.u_id?' on':'')},
+        el('td',{},u.u_name||'-'),el('td',{},u.u_email||'-'),el('td',{},u.u_provider||'-'),el('td',{},fmt(u.u_joined).split(',')[0]),
+        el('td',{},el('code',{},u.u_id)),
+        el('td',{},...(u.u_role?[tag(roleName(u.u_role))]:[]),banStatus(u)),el('td',{},b));
+      tr.onclick=()=>run(()=>openUser(u));
+      return tr;
+    })));
+}
+async function openUser(u){
+  sel=u;document.querySelectorAll('#mod .mrow').forEach(r=>r.classList.remove('on'));
+  det.replaceChildren(el('p',{},'Loading…'));
+  const [bans,log]=await Promise.all([
+    db.from('bans').select('id,ref,ban_type,reason,issued_at,expires_at,issued_by,issued_by_name,revoked_at,revoke_reason,parent_id').eq('user_id',u.u_id).order('issued_at',{ascending:false}),
+    db.from('mod_log').select('id,at,actor_name,action,ban_id,details').eq('target_id',u.u_id).order('at',{ascending:false}).limit(200)]);
+  if(bans.error)throw new Error(bans.error.message);
+  if(log.error)throw new Error(log.error.message);
+  if(sel!==u)return;
+  renderDetail(u,bans.data||[],log.data||[]);
+}
+async function reload(){
+  if(sel){const r=await rpc('search_users',{p_query:sel.u_id,p_limit:1});if(r&&r[0])sel=r[0];await openUser(sel)}
+  if(searched)await search(lastQ);
+  await loadAdmins();
+}
+function renderDetail(u,bans,log){
+  const ipOf={};log.forEach(l=>{if(l.action==='ban'&&l.details&&l.details.ip_restricted)ipOf[l.ban_id]=true});
+  const ipRel=b=>!!(b.parent_id||ipOf[b.id]);
+  const refOf={};bans.forEach(b=>refOf[b.id]=b.ref);
+  const self=u.u_id===me.id;
+  const issueBtn=el('button',{className:'btn2 red',type:'button'},'Issue ban');
+  issueBtn.disabled=!!u.u_role||self;
+  issueBtn.title=self?'You cannot ban yourself':u.u_role?'Remove admin rights before banning this user':'';
+  issueBtn.onclick=()=>run(()=>issue(u));
+  const btns=el('div',{className:'btns'},issueBtn);
+  if(me.sup){const rb=el('button',{className:'btn2 plain',type:'button'},'Change admin role');rb.onclick=()=>run(()=>changeRole(u));btns.append(rb)}
+  const info=el('table',{},
+    el('tr',{},el('th',{},'Account ID'),el('td',{},el('code',{},u.u_id))),
+    el('tr',{},el('th',{},'Provider'),el('td',{},u.u_provider||'-')),
+    el('tr',{},el('th',{},'Joined'),el('td',{},fmt(u.u_joined))),
+    el('tr',{},el('th',{},'Admin role'),el('td',{},tag(roleName(u.u_role)))),
+    el('tr',{},el('th',{},'Ban status'),el('td',{},banStatus(u))));
+  const banRows=bans.map(b=>{
+    const act=isActive(b);
+    const stat=b.revoked_at?tag('Revoked'):act?tag('Active','bad'):tag('Expired');
+    const can=act&&(me.sup||(b.ban_type==='temporary'&&!ipRel(b)&&b.issued_by===me.id));
+    let cell;
+    if(can){cell=el('button',{className:'btn2 plain',type:'button'},'Revoke');cell.onclick=()=>run(()=>revoke(b,ipRel(b)))}
+    else cell=act?el('span',{className:'note'},'Super admin required'):'';
+    return el('tr',{},el('td',{},el('code',{},b.ref)),
+      el('td',{},b.ban_type==='permanent'?'Permanent':'Temporary',...(ipRel(b)?[' ',tag('IP','ip')]:[])),
+      el('td',{},stat),el('td',{},b.reason),el('td',{},fmt(b.issued_at)+(b.issued_by_name?' by '+b.issued_by_name:'')),
+      el('td',{},b.expires_at?fmt(b.expires_at):'Never'),el('td',{},b.revoked_at?fmt(b.revoked_at)+(b.revoke_reason?': '+b.revoke_reason:''):'-'),el('td',{},cell));
+  });
+  const label={ban:'Ban issued',unban:'Ban revoked',role_change:'Admin role changed',ip_ban_applied:'IP restriction applied'};
+  const logRows=log.map(l=>{
+    const d=l.details||{};let t='';
+    if(l.action==='ban')t=(d.ref?d.ref+' \u2013 ':'')+(d.type||'')+(d.ip_restricted?' (IP)':'')+': '+(d.reason||'');
+    else if(l.action==='unban')t=((d.ref||refOf[l.ban_id])?(d.ref||refOf[l.ban_id])+' \u2013 ':'')+(d.reason||'No reason recorded');
+    else if(l.action==='role_change')t='New role: '+(d.role==='none'?'regular user':roleName(d.role));
+    else if(l.action==='ip_ban_applied')t='Ref '+(d.ref||refOf[l.ban_id]||'?');
+    return el('tr',{},el('td',{},fmt(l.at)),el('td',{},label[l.action]||l.action),el('td',{},l.actor_name||'-'),el('td',{},t));
+  });
+  det.replaceChildren(
+    el('h3',{},(u.u_name||u.u_email||'User')+' \u2013 moderation profile'),el('p',{className:'note'},u.u_email||''),info,btns,
+    el('h3',{},'Bans ('+bans.length+')'),
+    bans.length?el('div',{className:'wrap'},el('table',{},el('tr',{},...['Ref','Type','Status','Reason','Issued','Expires','Revoked',''].map(t=>el('th',{},t))),...banRows)):el('p',{},'No bans on record.'),
+    el('h3',{},'History'),
+    log.length?el('div',{className:'wrap'},el('table',{},el('tr',{},...['When','Action','By','Details'].map(t=>el('th',{},t))),...logRows)):el('p',{},'No moderation history.'));
+}
+
+async function issue(u){
+  const d=new Date(Date.now()+7*864e5),loc=new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,16);
+  const fields=[
+    {name:'type',type:'select',label:'Ban type',options:[['temporary','Temporary']].concat(me.sup?[['permanent','Permanent']]:[])},
+    {name:'reason',type:'textarea',label:'Reason (the user can see this)'},
+    {name:'expires',type:'datetime-local',label:'Ban ends',value:loc,showIf:v=>v.type==='temporary'}];
+  if(me.sup)fields.push({name:'ip',type:'checkbox',label:'Also restrict their most recent IP address (see limits above)'});
+  const v=await ask({title:'Ban '+(u.u_name||u.u_email||'user'),
+    text:(u.u_ban_id?'This user already has an active ban; it will be replaced. ':'')+(me.sup?'':'Permanent bans and IP restrictions need a super admin. ')+'The ban is applied immediately.',
+    fields,confirm:'Issue ban',danger:true,
+    validate:v=>{
+      if(v.reason.trim().length<3)return 'Enter a reason of at least 3 characters.';
+      if(v.type==='temporary'){const t=new Date(v.expires).getTime();if(!t||t<=Date.now()+60000)return 'Choose an end time in the future.'}
+      return ''}});
+  if(!v)return;
+  say('Issuing ban…');
+  const r=await rpc('issue_ban',{p_user:u.u_id,p_type:v.type,p_reason:v.reason.trim(),p_expires:v.type==='temporary'?new Date(v.expires).toISOString():null,p_ip:me.sup&&!!v.ip});
+  await reload();say('Ban issued. Reference '+(r&&r.ref||'')+'.');
+}
+async function revoke(b,ip){
+  const v=await ask({title:'Revoke ban '+b.ref,
+    text:ip?'This lifts the IP restriction itself and every account banned through it.':'The user regains access immediately.',
+    fields:[{name:'reason',type:'textarea',label:'Reason for revoking'}],confirm:'Revoke ban',danger:true,
+    validate:v=>v.reason.trim().length<3?'Enter a reason of at least 3 characters.':''});
+  if(!v)return;
+  say('Revoking…');
+  await rpc('revoke_ban',{p_ban:b.id,p_reason:v.reason.trim()});
+  await reload();say('Ban '+b.ref+' revoked.');
+}
+async function changeRole(u){
+  const cur=u.u_role||'none';
+  const v=await ask({title:'Change admin role',text:'Role for '+(u.u_name||u.u_email||'this user')+'. Super admins can issue permanent bans, apply IP restrictions and manage other admins.',
+    fields:[{name:'role',type:'select',label:'Role',value:cur,options:[['none','Regular user (remove admin)'],['admin','Admin'],['super_admin','Super admin']]}],confirm:'Apply role'});
+  if(!v||v.role===cur)return;
+  say('Updating role…');
+  await rpc('set_admin_role',{p_user:u.u_id,p_role:v.role});
+  await reload();say('Role updated.');
+}
+async function loadAdmins(){
+  const rows=await rpc('list_admins',{});
+  admBox.replaceChildren(el('table',{},el('tr',{},...['Name','Email','Role','Since',''].map(t=>el('th',{},t))),
+    ...(rows||[]).map(a=>{
+      const b=el('button',{className:'btn2 plain',type:'button'},'Manage');
+      b.onclick=()=>run(async()=>{const r=await rpc('search_users',{p_query:a.a_user_id,p_limit:1});if(r&&r[0])await openUser(r[0])});
+      return el('tr',{},el('td',{},a.a_name||'-'),el('td',{},a.a_email||'-'),el('td',{},tag(roleName(a.a_role))),el('td',{},fmt(a.a_granted_at).split(',')[0]),el('td',{},b));
+    })));
+}
+// Load when the Admin panel is opened. Permissions come from the database via is_super_admin().
+async function init(){
+  try{
+    const u=await db.auth.getUser();me.id=u.data&&u.data.user?u.data.user.id:null;
+    me.sup=(await rpc('is_super_admin',{}))===true;
+    await search(lastQ);await loadAdmins();
+  }catch(e){say(e.message||String(e))}
+}
+new MutationObserver(()=>{if(!panel.hidden)init()}).observe(panel,{attributes:true,attributeFilter:['hidden']});
+})();
+</script>
+<script>
+// Swap every drawn logo for USX.png, if the file is there.
+(function(){
+const logo=new Image();
+logo.onload=()=>document.querySelectorAll('.logo').forEach(box=>{
+  const img=logo.cloneNode();img.alt='United Studios';
+  img.style.cssText='width:100%;height:100%;object-fit:contain';
+  box.style.cssText='background:none;clip-path:none;padding:0;width:72px;height:72px';
+  box.replaceChildren(img);
+});
+logo.src='/USX.png';
+})();
+</script>
+<script>
+// Top search bar: type to find games in the library.
+(function(){
+const box=document.querySelector('.search'),cards=document.getElementById('cards'),filter=document.getElementById('ft');
+const input=Object.assign(document.createElement('input'),{type:'search',placeholder:'Search games'});
+input.setAttribute('aria-label','Search games');
+input.style.cssText='flex:1;min-width:0;background:none;border:0;outline:0;color:inherit;font:inherit';
+box.replaceChildren(box.querySelector('svg'),input);
+const none=Object.assign(document.createElement('p'),{textContent:'No games match your search.'});
+none.style.display='none';cards.after(none);
+function apply(){
+  const q=input.value.trim().toLowerCase(),games=[...cards.querySelectorAll(':scope>div[data-n]')];
+  games.forEach(g=>g.style.display=g.dataset.n.includes(q)?'':'none');
+  none.style.display=q&&games.every(g=>g.style.display==='none')?'':'none';
+}
+function search(from){
+  if(from===filter)input.value=filter.value;else filter.value=input.value;
+  apply();
+}
+input.addEventListener('input',()=>{
+  if(document.getElementById('v-lib').hidden)document.querySelectorAll('.sidebar .nav')[1].click();
+  search(input);
+});
+filter.addEventListener('input',()=>search(filter));
+new MutationObserver(apply).observe(cards,{childList:true});
+})();
+</script>
+<script>
+/* UNITED STUDIOS - STORE CATALOGUE AND LIBRARY RESTORE FIX */
+(() => {
+  'use strict';
+
+  const db = window.db;
+  if (!db) return;
+
+  const $ = id => document.getElementById(id);
+
+  const style = document.createElement('style');
+  style.textContent = `
+    .us-store-catalogue {
+      margin-top: 42px;
+      padding-bottom: 50px;
+    }
+
+    .us-store-heading {
+      font-size: 25px;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .us-store-description {
+      color: #a9a9ad;
+      font-size: 14px;
+      margin-bottom: 24px;
+    }
+
+    .us-store-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill,minmax(190px,1fr));
+      gap: 22px;
+    }
+
+    .us-store-card {
+      min-width: 0;
+      background: #19191e;
+      border: 1px solid #2b2b32;
+      border-radius: 11px;
+      overflow: hidden;
+      transition: border-color .15s,transform .15s;
+    }
+
+    .us-store-card:hover {
+      border-color: #55555f;
+      transform: translateY(-2px);
+    }
+
+    .us-store-art {
+      aspect-ratio: 3/4;
+      background: #25252b center/cover no-repeat;
+    }
+
+    .us-store-content {
+      padding: 13px;
+    }
+
+    .us-store-name {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      overflow-wrap: anywhere;
+    }
+
+    .us-store-status {
+      font-size: 12px;
+      color: #a9a9ad;
+      min-height: 18px;
+      margin-bottom: 12px;
+    }
+
+    .us-store-action {
+      width: 100%;
+      min-height: 37px;
+      padding: 8px;
+      border: 0;
+      border-radius: 6px;
+      background: #26bbff;
+      color: #101014;
+      font: 700 13px Inter,Arial,sans-serif;
+      cursor: pointer;
+    }
+
+    .us-store-action.secondary {
+      background: #303038;
+      color: #f2f2f3;
+    }
+
+    .us-store-action:disabled {
+      opacity: .55;
+      cursor: wait;
+    }
+
+    .us-store-empty {
+      color: #aaa;
+      padding: 20px 0;
+      grid-column: 1/-1;
+    }
+
+    @media(max-width:760px) {
+      .us-store-grid {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+        gap: 12px;
+      }
+    }
+  `;
+  document.head.append(style);
+
+  const store = $('v-store');
+  const hero = store?.querySelector('.hero');
+
+  if (!store || !hero) return;
+
+  const catalogue = document.createElement('section');
+  catalogue.className = 'us-store-catalogue';
+  catalogue.innerHTML = `
+    <div class="us-store-heading">All Games</div>
+    <div class="us-store-description">
+      Browse every game available on United Studios.
+    </div>
+    <div class="us-store-grid" id="usStoreGrid">
+      <p class="us-store-empty">Loading games...</p>
+    </div>
+  `;
+
+  store.append(catalogue);
+
+  const grid = $('usStoreGrid');
+
+  function safeImage(url) {
+    try {
+      return new URL(url).protocol === 'https:';
+    } catch {
+      return false;
+    }
+  }
+
+  async function getUser() {
+    const { data, error } = await db.auth.getUser();
+
+    if (error) throw new Error(error.message);
+    if (!data.user) throw new Error('Sign in to use your library.');
+
+    return data.user;
+  }
+
+  async function getHiddenIds(userId) {
+    const { data, error } = await db
+      .from('hidden_apps')
+      .select('app_id')
+      .eq('user_id', userId);
+
+    if (error) {
+      throw new Error(
+        'Could not check your removed games: ' + error.message
+      );
+    }
+
+    return new Set((data || []).map(row => row.app_id));
+  }
+
+  async function restoreGame(app, button) {
+    button.disabled = true;
+    button.textContent = 'Restoring...';
+
+    try {
+      const user = await getUser();
+
+      const { error } = await db
+        .from('hidden_apps')
+        .delete()
+        .eq('user_id', user.id)
+        .eq('app_id', app.id);
+
+      if (error) {
+        throw new Error(
+          'Could not restore this game: ' + error.message
+        );
+      }
+
+      button.textContent = 'Restored!';
+
+      /*
+       * Reloading lets the existing launcher authentication,
+       * library loader and Electron integration initialise normally.
+       */
+      location.reload();
+
+    } catch (error) {
+      button.disabled = false;
+      button.textContent = 'Restore to Library';
+      alert(error.message || String(error));
+    }
+  }
+
+  function openLibrary(app) {
+    const libraryNav = document.querySelectorAll('.sidebar .nav')[1];
+
+    if (!libraryNav) return;
+
+    libraryNav.click();
+
+    const wanted = String(app.name || '').toLowerCase();
+
+    const findCard = () => {
+      const cards = [...document.querySelectorAll('#cards > div[data-n]')];
+
+      return cards.find(card =>
+        card.dataset.n === wanted
+      );
+    };
+
+    const card = findCard();
+
+    if (card) {
+      card.click();
+      return;
+    }
+
+    alert(
+      'This game was not found in your Library. Try refreshing the launcher.'
+    );
+  }
+
+  function createCard(app, hidden) {
+    const card = document.createElement('article');
+    card.className = 'us-store-card';
+
+    const art = document.createElement('div');
+    art.className = 'us-store-art';
+
+    if (safeImage(app.image_url)) {
+      art.style.backgroundImage = `url("${app.image_url}")`;
+    }
+
+    const content = document.createElement('div');
+    content.className = 'us-store-content';
+
+    const name = document.createElement('div');
+    name.className = 'us-store-name';
+    name.textContent = app.name;
+
+    const status = document.createElement('div');
+    status.className = 'us-store-status';
+    status.textContent = hidden
+      ? 'Removed from your library'
+      : 'Available in your library';
+
+    const button = document.createElement('button');
+    button.className = 'us-store-action' +
+      (hidden ? '' : ' secondary');
+    button.type = 'button';
+
+    button.textContent = hidden
+      ? 'Restore to Library'
+      : 'View in Library';
+
+    button.addEventListener('click', () => {
+      if (hidden) {
+        restoreGame(app, button);
+      } else {
+        openLibrary(app);
+      }
+    });
+
+    content.append(name, status, button);
+    card.append(art, content);
+
+    return card;
+  }
+
+  async function loadStoreCatalogue() {
+    grid.replaceChildren();
+
+    const loading = document.createElement('p');
+    loading.className = 'us-store-empty';
+    loading.textContent = 'Loading games...';
+    grid.append(loading);
+
+    try {
+      const user = await getUser();
+
+      const [appsResult, hiddenIds] = await Promise.all([
+        db.from('apps')
+          .select('*')
+          .order('created', { ascending: false }),
+
+        getHiddenIds(user.id)
+      ]);
+
+      if (appsResult.error) {
+        throw new Error(appsResult.error.message);
+      }
+
+      const apps = appsResult.data || [];
+
+      grid.replaceChildren();
+
+      if (!apps.length) {
+        const empty = document.createElement('p');
+        empty.className = 'us-store-empty';
+        empty.textContent = 'There are currently no games available.';
+        grid.append(empty);
+        return;
+      }
+
+      for (const app of apps) {
+        grid.append(
+          createCard(app, hiddenIds.has(app.id))
+        );
+      }
+
+    } catch (error) {
+      grid.replaceChildren();
+
+      const message = document.createElement('p');
+      message.className = 'us-store-empty';
+      message.textContent =
+        'Could not load the Store: ' + error.message;
+
+      grid.append(message);
+    }
+  }
+
+  /*
+   * The old button always said "View in library", even when
+   * the game had been removed. Replace that misleading action.
+   */
+  const oldButton = $('save');
+
+  if (oldButton) {
+    const browseButton = oldButton.cloneNode(false);
+
+    browseButton.id = 'save';
+    browseButton.textContent = 'Browse Games';
+    browseButton.disabled = false;
+
+    oldButton.replaceWith(browseButton);
+
+    browseButton.addEventListener('click', () => {
+      catalogue.scrollIntoView({
+        behavior: 'smooth',
+        block: 'start'
+      });
+    });
+  }
+
+  /*
+   * Also remove the old fake purchase handlers from the
+   * featured banner and side card.
+   */
+  document.querySelectorAll('[data-buy]').forEach(button => {
+    button.removeAttribute('data-buy');
+  });
+
+  /*
+   * Load the catalogue when the Store is opened.
+   */
+  const storeNav = document.querySelectorAll('.sidebar .nav')[0];
+
+  if (storeNav) {
+    storeNav.addEventListener('click', () => {
+      loadStoreCatalogue();
+    });
+  }
+
+  /*
+   * Initial load ensures the Store is ready even if it is
+   * opened before the first navigation click.
+   */
+  loadStoreCatalogue();
+})();
+</script>
+
+<!-- ADMIN / MODERATION VISIBILITY PATCH -->
+<style>
+  #admin { min-height: 70vh; }
+  #admin-shortcuts {
+    display:flex; flex-wrap:wrap; gap:10px; align-items:center;
+    margin:0 0 22px; padding:14px; background:#19191e;
+    border:1px solid #303038; border-radius:10px;
+  }
+  #admin-shortcuts strong { margin-right:auto; font-size:14px; }
+  #admin-shortcuts button {
+    border:1px solid #45454d; border-radius:6px; padding:9px 13px;
+    background:#292930; color:#f2f2f3; font:600 13px Inter,Arial,sans-serif;
+    cursor:pointer;
+  }
+  #admin-shortcuts button.primary { background:#26bbff; color:#101014; border-color:#26bbff; }
+  #mod { display:block; width:100%; margin:28px 0 50px; padding:20px;
+    background:#151519; border:1px solid #303038; border-radius:12px; }
+  #mod h2 { margin-top:0; }
+  #mod table { min-width:760px; }
+  #mod .wrap { max-width:100%; }
+  #mod-search-anchor { scroll-margin-top:20px; }
+</style>
+<script>
+(() => {
+  'use strict';
+  const db = window.db;
+  if (!db) return;
+
+  const $ = id => document.getElementById(id);
+  const adminPanel = $('admin');
+  if (!adminPanel) return;
+
+  // Add direct shortcuts so moderation is not buried below the profile list.
+  function addAdminShortcuts() {
+    if ($('admin-shortcuts')) return;
+    const bar = document.createElement('div');
+    bar.id = 'admin-shortcuts';
+
+    const heading = document.createElement('strong');
+    heading.textContent = 'Administration';
+
+    const openModeration = document.createElement('button');
+    openModeration.type = 'button';
+    openModeration.className = 'primary';
+    openModeration.textContent = 'Open User Moderation';
+    openModeration.addEventListener('click', () => {
+      const mod = $('mod');
+      if (!mod) {
+        alert('The moderation panel has not finished loading. Refresh the launcher and try again.');
+        return;
+      }
+      mod.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      const search = mod.querySelector('input[type="search"]');
+      if (search) setTimeout(() => search.focus(), 350);
+    });
+
+    const top = document.createElement('button');
+    top.type = 'button';
+    top.textContent = 'Back to Admin';
+    top.addEventListener('click', () => adminPanel.scrollIntoView({behavior:'smooth',block:'start'}));
+
+    bar.append(heading, openModeration, top);
+    adminPanel.prepend(bar);
+  }
+
+  // The original auth callback can miss the already-fired INITIAL_SESSION event
+  // depending on script load timing. Explicitly check the current session too.
+  let checking = false;
+  async function syncAdminAccess(session) {
+    if (checking) return;
+    checking = true;
+    try {
+      const nav = [...document.querySelectorAll('.sidebar .nav')]
+        .find(n => n.textContent.trim().toLowerCase() === 'admin');
+      if (!session?.user) {
+        if (nav) nav.hidden = true;
+        adminPanel.hidden = true;
+        return;
+      }
+
+      const { data, error } = await db.rpc('is_admin');
+      if (error) throw error;
+      const allowed = data === true;
+      if (nav) nav.hidden = !allowed;
+
+      if (allowed) addAdminShortcuts();
+      else adminPanel.hidden = true;
+    } catch (err) {
+      console.error('Could not verify admin access:', err);
+      const nav = [...document.querySelectorAll('.sidebar .nav')]
+        .find(n => n.textContent.trim().toLowerCase() === 'admin');
+      if (nav) nav.hidden = true;
+      adminPanel.hidden = true;
+    } finally {
+      checking = false;
+    }
+  }
+
+  db.auth.getSession().then(({data, error}) => {
+    if (error) throw error;
+    return syncAdminAccess(data?.session || null);
+  }).catch(err => console.error('Admin session check failed:', err));
+
+  db.auth.onAuthStateChange((event, session) => {
+    if (event === 'SIGNED_OUT' || !session) {
+      syncAdminAccess(null);
+    } else {
+      // Defer the RPC until Supabase has completed its auth callback.
+      setTimeout(() => syncAdminAccess(session), 0);
+    }
+  });
+
+  // If the moderation panel is created after the access check, keep its layout
+  // visible and ensure the shortcut is present once the Admin panel is opened.
+  const observer = new MutationObserver(() => {
+    if (!adminPanel.hidden) addAdminShortcuts();
+  });
+  observer.observe(adminPanel, { childList:true, subtree:true });
+})();
+</script>
+
+</body>
+</html>
